@@ -1,0 +1,15 @@
+name: assignment-1
+on:
+  push:
+    branches:
+      - main
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: job1
+          run: echo "Running job1"
+        - name: job2
+          run: echo "Running job2"
+        - name: job3
+          run: echo "Running job3"
