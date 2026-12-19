@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: deploy-to-dev-tenent1
         run: echo "deploy-to-dev-tenent1"
+      - name: IB planning deployment
+        run: echo "IB planning deployment"
 
   deploy-to-dev-tenent2: 
     needs: [engine-build, backend-build, UI-build]
@@ -36,6 +38,8 @@ jobs:
     steps:
       - name: deploy-to-dev-tenent2
         run: echo "deploy-to-dev-tenent2"
+      - name: IB planning deployment
+        run: echo "IB planning deployment"
 
   deploy-to-QA-tenet1: 
     needs: deploy-to-dev-tenent1
@@ -43,6 +47,8 @@ jobs:
     steps:
       - name: deploy-to-QA-T1
         run: echo "deploy-to-dev-QA-T1"
+      - name: IB planning deployment
+        run: echo "IB planning deployment"
 
   deploy-to-QA-tenet2: 
     needs: deploy-to-dev-tenent2
@@ -50,6 +56,8 @@ jobs:
     steps:
       - name: deploy-to-QA-T2
         run: echo "deploy-to-dev-QA-T2"
+      - name: IB planning deployment
+        run: echo "IB planning deployment"
 
   deploy-to-production: 
     needs: deploy-to-QA-tenet1
@@ -57,3 +65,5 @@ jobs:
     steps:
       - name: deploy-to-production
         run: echo "deploy-to-production"
+      - name: IB planning deployment
+        run: echo "IB planning deployment"
