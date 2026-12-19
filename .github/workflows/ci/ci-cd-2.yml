@@ -1,0 +1,65 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: main
+
+jobs:
+  # STAGE 1: BUILD
+  ui-build:
+    name: UI Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build UI
+        run: echo "Building UI..."
+
+  backend-build:
+    name: Backend Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Backend
+        run: echo "Building Backend..."
+
+  engine-build:
+    name: Engine Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Engine
+        run: echo "Building Engine..."
+
+  # STAGE 2: DEPLOY TO DEV (Tenant 1 & 2)
+  deploy-dev:
+    name: Deploy to DEV (Tenant ${{ matrix.tenant }})
+    needs: [ui-build, backend-build, engine-build]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tenant: [1, 2]
+    steps:
+      - name: IB Planning Deployment
+        run: echo "Deploying to DEV Tenant ${{ matrix.tenant }}"
+
+  # STAGE 3: DEPLOY TO QA (Tenant 1 & 2)
+  deploy-qa:
+    name: Deploy to QA (Tenant ${{ matrix.tenant }})
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tenant: [1, 2]
+    steps:
+      - name: IB Planning Deployment
+        run: echo "Deploying to QA Tenant ${{ matrix.tenant }}"
+
+  # STAGE 4: DEPLOY TO PRODUCTION (Tenant 1)
+  deploy-prod:
+    name: Deploy to Production (Tenant 1)
+    needs: deploy-qa
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: IB Planning Deployment
+        run: echo "Deploying to Production Tenant 1"
