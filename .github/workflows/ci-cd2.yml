@@ -52,7 +52,7 @@ jobs:
         run: echo "deploy-to-dev-QA-T2"
 
   deploy-to-production: 
-    needs: deploy-to-dev-tenent1
+    needs: deploy-to-QA-tenet1
     runs-on: ubuntu-latest
     steps:
       - name: deploy-to-production
