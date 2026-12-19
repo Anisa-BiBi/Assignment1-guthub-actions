@@ -4,12 +4,44 @@ on:
     branches:
       - main
   jobs:
-    build:
+    starting point:
       runs-on: ubuntu-latest
       steps:
-        - name: job1
+        - name: starting point
           run: echo "Running job1"
-        - name: job2
-          run: echo "Running job2"
-        - name: job3
-          run: echo "Running job3"
+
+    stage component A:
+      runs-on: ubuntu-latest
+      steps:
+        - name: stage component A
+          run: echo "Running job1"
+
+    stage component B:
+      runs-on: ubuntu-latest
+      steps:
+        - name: stage component B
+          run: echo "Running job1"
+
+    stage component C:
+      runs-on: ubuntu-latest
+      steps:
+        - name: stage component C
+          run: echo "Running job1"
+
+    produce artifects:
+      runs-on: ubuntu-latest
+      steps:
+        - name: produce artifects
+          run: echo "Running job1"
+
+    Deploy application:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Deploy application
+          run: echo "Running job1"
+
+    Rolling back:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Rolling back
+          run: echo "Running job1"
