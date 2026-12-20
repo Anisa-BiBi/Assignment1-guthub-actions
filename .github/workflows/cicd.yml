@@ -1,47 +1,55 @@
 name: assignment-1
 on:
-  push:
+  pull_request: 
     branches:
       - main
-  jobs:
-    starting point:
+jobs:
+    starting-point:
       runs-on: ubuntu-latest
       steps:
         - name: starting point
           run: echo "Running job1"
 
-    stage component A:
+    stage-component-A:
+      needs: starting-point
       runs-on: ubuntu-latest
       steps:
         - name: stage component A
           run: echo "Running job1"
 
-    stage component B:
+    stage-component-B:
+      needs: starting-point
       runs-on: ubuntu-latest
       steps:
         - name: stage component B
           run: echo "Running job1"
 
-    stage component C:
+    stage-component-C:
+      needs: starting-point
       runs-on: ubuntu-latest
       steps:
         - name: stage component C
           run: echo "Running job1"
 
-    produce artifects:
+    produce-artifects:
+      needs: [stage-component-B, stage-component-C, stage-component-A]
       runs-on: ubuntu-latest
       steps:
         - name: produce artifects
           run: echo "Running job1"
 
-    Deploy application:
+    Deploy-application:
+      needs: produce-artifects
       runs-on: ubuntu-latest
       steps:
         - name: Deploy application
           run: echo "Running job1"
 
-    Rolling back:
+    Rolling-back:
+      needs: produce-artifects
       runs-on: ubuntu-latest
+      if: 
+         failure()
       steps:
         - name: Rolling back
-          run: echo "Running job1"
+          run: echo "roll back"
